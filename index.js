@@ -1,11 +1,12 @@
-const express = require('express');
-const cors = require('cors');
-const { exec } = require('child_process');
-const app = express();
+import express from 'express';
+import cors from 'cors';
+import { exec } from 'child_process';
+import http from 'http';
+import { createBareServer } from '@tomphttp/bare-server-node';
 
+const app = express();
 app.use(cors());
 app.use(express.json());
-
 const PORT = process.env.PORT || 3000;
 
 app.get('/api/playlist', (req, res) => {
@@ -14,17 +15,11 @@ app.get('/api/playlist', (req, res) => {
         return res.status(400).json({ error: 'Missing playlist ID' });
     }
 
-    // Basic validation to prevent arbitrary command injection
-    // Allow alphanumeric, dashes, underscores
     if (!/^[a-zA-Z0-9_-]+$/.test(playlistId)) {
         return res.status(400).json({ error: 'Invalid playlist ID format' });
     }
 
     const playlistUrl = `https://www.youtube.com/playlist?list=${playlistId}`;
-    
-    // --flat-playlist: fast, doesn't download video info, just list
-    // --dump-single-json: outputs one JSON object
-    // --no-warnings: cleaner output
     const command = `yt-dlp --dump-single-json --flat-playlist --no-warnings "${playlistUrl}"`;
 
     console.log(`Fetching: ${playlistId}`);
@@ -32,20 +27,16 @@ app.get('/api/playlist', (req, res) => {
     exec(command, { maxBuffer: 1024 * 1024 * 10 }, (error, stdout, stderr) => {
         if (error) {
             console.error(`exec error: ${error.message}`);
-            console.error(`stderr: ${stderr}`);
             return res.status(500).json({ error: 'Failed to fetch playlist' });
         }
-
         try {
             const data = JSON.parse(stdout);
-            
-            // Map to a cleaner format for frontend
             const tracks = data.entries ? data.entries.map(entry => ({
                 id: entry.id,
                 title: entry.title,
                 artist: entry.uploader || 'YouTube',
-                duration: entry.duration || 0, // Seconds
-                thumbnail: `https://i.ytimg.com/vi/${entry.id}/default.jpg` // Construct default thumb
+                duration: entry.duration || 0,
+                thumbnail: `https://i.ytimg.com/vi/${entry.id}/default.jpg`
             })) : [];
 
             res.json({
@@ -60,11 +51,28 @@ app.get('/api/playlist', (req, res) => {
         }
     });
 });
-
 app.get('/health', (req, res) => {
     res.send('OK');
 });
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+const bareServer = createBareServer('/bare/');
+const server = http.createServer();
+server.on('request', (req, res) => {
+    if (bareServer.shouldRoute(req)) {
+        bareServer.routeRequest(req, res);
+    } else {
+        app(req, res);
+    }
+});
+server.on('upgrade', (req, socket, head) => {
+    if (bareServer.shouldRoute(req)) {
+        bareServer.routeUpgrade(req, socket, head);
+    } else {
+        socket.end();
+    }
+});
+server.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+    console.log(`- API endpoints ready`);
+    console.log(`- Bare Server proxy ready at /bare/`);
 });
