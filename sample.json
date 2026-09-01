@@ -1,0 +1,116 @@
+{
+  "cost_time": 1.6040000915527,
+  "result_type": 0,
+  "status": { "msg": "Success", "code": 0, "version": "1.0" },
+  "metadata": {
+    "music": [
+      {
+        "db_begin_time_offset_ms": 2920,
+        "db_end_time_offset_ms": 13860,
+        "sample_begin_time_offset_ms": 2760,
+        "sample_end_time_offset_ms": 13700,
+        "play_offset_ms": 14600,
+        "acrid": "f32746e2982a821f4b9eceee4beb2da2",
+        "external_ids": { "upc": "0199806176948", "isrc": "QMFMF2566614" },
+        "external_metadata": {
+          "spotify": {
+            "track": {
+              "id": "4POAtxXpWH1ppERj74jwyD",
+              "name": "N?ng Có Mang Em V? - Beat TienThanh x BTSN Remix"
+            },
+            "album": {
+              "name": "N?ng Có Mang Em V? (Beat TienThanh x BTSN Remix)",
+              "id": "7hDv9jgOgV718mYW3hj0Gg"
+            },
+            "artists": [
+              { "name": "Shartnuss", "id": "2BoU3GzyaG397l5ci1twa9" },
+              { "name": "TienThanh", "id": "7ieOXwIot9SYWS86CWEQfh" },
+              { "name": "BTSN", "id": "6WohkdsUTI1U5CWY9C1i5l" },
+              { "name": "BM Music Group", "id": "315fXiSU8tpHUf0WUDy2PX" },
+              { "name": "Tr.D", "id": "6OK2x2V6NGRhCUFy7jtW1n" },
+              { "name": "Phankeo", "id": "6Vuo1bShS6bAOap6rYp9ku" }
+            ]
+          }
+        },
+        "result_from": 1,
+        "title": "N?ng Có Mang Em V?",
+        "album": { "name": "N?ng Có Mang Em V? (Beat TienThanh x BTSN Remix)" },
+        "release_date": "2025-10-20",
+        "label": "BM Music Group",
+        "duration_ms": 406000,
+        "genres": [{ "name": "Electronic" }],
+        "artists": [
+          { "name": "Shartnuss" },
+          { "name": "BM Music Group" },
+          { "name": "Tr.D" },
+          { "name": "Phankeo" }
+        ],
+        "score": 100
+      },
+      {
+        "db_begin_time_offset_ms": 3080,
+        "db_end_time_offset_ms": 13900,
+        "sample_begin_time_offset_ms": 2760,
+        "sample_end_time_offset_ms": 13580,
+        "play_offset_ms": 14760,
+        "acrid": "cd9538de06c8eacfd8c064ffca369e7f",
+        "external_ids": { "upc": "0199806176948", "isrc": "QMFMF2566614" },
+        "external_metadata": {
+          "spotify": {
+            "track": {
+              "id": "4POAtxXpWH1ppERj74jwyD",
+              "name": "N?ng Có Mang Em V? - Beat TienThanh x BTSN Remix"
+            },
+            "album": {
+              "name": "N?ng Có Mang Em V? (Beat TienThanh x BTSN Remix)",
+              "id": "7hDv9jgOgV718mYW3hj0Gg"
+            },
+            "artists": [
+              { "name": "Shartnuss", "id": "2BoU3GzyaG397l5ci1twa9" },
+              { "name": "TienThanh", "id": "7ieOXwIot9SYWS86CWEQfh" },
+              { "name": "BTSN", "id": "6WohkdsUTI1U5CWY9C1i5l" },
+              { "name": "BM Music Group", "id": "315fXiSU8tpHUf0WUDy2PX" },
+              { "name": "Tr.D", "id": "6OK2x2V6NGRhCUFy7jtW1n" },
+              { "name": "Phankeo", "id": "6Vuo1bShS6bAOap6rYp9ku" }
+            ]
+          }
+        },
+        "result_from": 1,
+        "label": "BM Music Group",
+        "title": "N?ng Có Mang Em V? (Beat TienThanh x BTSN Remix)",
+        "album": { "name": "N?ng Có Mang Em V? (Beat TienThanh x BTSN Remix)" },
+        "duration_ms": 406080,
+        "release_date": "2025-10-20",
+        "artists": [{ "name": "Shartnuss", "id": "905d92044365574c2539" }],
+        "score": 100
+      },
+      {
+        "db_begin_time_offset_ms": 3060,
+        "db_end_time_offset_ms": 13880,
+        "sample_begin_time_offset_ms": 2760,
+        "sample_end_time_offset_ms": 13580,
+        "play_offset_ms": 14740,
+        "acrid": "98c8dc959ab6bd47482f805d3522afb1",
+        "external_ids": { "upc": "0199806176948", "isrc": "QMFMF2566614" },
+        "external_metadata": {},
+        "result_from": 1,
+        "label": "BM Music Group",
+        "title": "N?ng Có Mang Em V? (Beat TienThanh x BTSN Remix)",
+        "album": { "name": "N?ng Có Mang Em V? (Beat TienThanh x BTSN Remix)" },
+        "release_date": "2025-10-20",
+        "duration_ms": 406000,
+        "genres": [{ "name": "Elektro", "id": 106 }],
+        "artists": [
+          { "name": "Shartnuss" },
+          { "name": "BM Music Group" },
+          { "name": "Tr.D" },
+          { "name": "Phankeo" },
+          { "name": "tienthanh" },
+          { "name": "Btsn" }
+        ],
+        "score": 100
+      }
+    ],
+    "timestamp_utc": "2026-03-03 21:46:25"
+  }
+}
